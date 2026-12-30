@@ -27,7 +27,7 @@ A form can look perfect and still be closed to a person who cannot see it: the l
 
 ## Try it in 60 seconds
 
-**In the browser.** Open the [checker](https://hakhak764.github.io/formhark/check.html), press **Try the sample form**, then drop your own PDF on the page. The page may not connect to anything: you can switch the internet off first.
+**In the browser.** Open the [checker](https://hakhak764.github.io/formhark/check.html), press **Try it with a sample form**, then drop your own PDF on the page. The page may not connect to anything: you can switch the internet off first.
 
 **On the command line.** You need Node.js 20 or newer, and nothing else. There is no install step, because the program is one file in this repository.
 
@@ -79,13 +79,13 @@ Mailing address, edit, blank
 
 ## What it looks at
 
-| | |
-|---|---|
-| **Fields** | Is there anything to fill in? Does every field have a name that makes sense when you only hear it? Do two fields share one name? Does a field lie on printed words? |
-| **Structure** | Tags, headings and their levels, tables with marked titles, lists, text outside the tags |
-| **Order** | Is each question read before its field? Does the Tab key follow the same path? |
-| **The file** | Title, language, missing fonts, pictures without a description, pages that are only a photo |
-| **Hidden actions** | Scripts, buttons that send answers to an address, attached files |
+| Part of the form   | What is asked                                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fields**         | Is there anything to fill in? Does every field have a name that makes sense when you only hear it? Do two fields share one name? Does a field lie on printed words? |
+| **Structure**      | Tags, headings and their levels, tables with marked titles, lists, text outside the tags                                                                            |
+| **Order**          | Is each question read before its field? Does the Tab key follow the same path?                                                                                      |
+| **The file**       | Title, language, missing fonts, pictures without a description, pages that are only a photo                                                                         |
+| **Hidden actions** | Scripts, buttons that send answers to an address, attached files                                                                                                    |
 
 Each finding names the requirement behind it in WCAG or PDF/UA-1. The [full list](docs/guide/checks.md) says how each one is found and where it can be wrong.
 
@@ -96,11 +96,11 @@ node bin/formhark-check.mjs forms/ --report     # one report in HTML beside ever
 node bin/formhark-check.mjs forms/ --json       # for other programs
 ```
 
-| Exit code | Meaning |
-|---|---|
-| `0` | no barrier found |
-| `1` | barriers found |
-| `2` | a file could not be read |
+| Exit code | Meaning                  |
+| --------- | ------------------------ |
+| `0`       | no barrier found         |
+| `1`       | barriers found           |
+| `2`       | a file could not be read |
 
 Every file is checked in a process of its own, with a time limit, so one broken PDF does not stop the rest.
 
@@ -138,13 +138,13 @@ npm ci
 npm run all     # types, build, tests
 ```
 
-| Folder | Content |
-|---|---|
-| `src/read` | reads the PDF: fields, words, tags, fonts |
-| `src/check` | finds the barriers and speaks the form |
-| `src/web`, `src/cli.ts` | the page and the command line |
-| `docs` | the website, with the built checker |
-| `test` | the tests and their forms |
+| Folder                  | Content                                   |
+| ----------------------- | ----------------------------------------- |
+| `src/read`              | reads the PDF: fields, words, tags, fonts |
+| `src/check`             | finds the barriers and speaks the form    |
+| `src/web`, `src/cli.ts` | the page and the command line             |
+| `docs`                  | the website, with the built checker       |
+| `test`                  | the tests and their forms                 |
 
 Contributions are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) says how, and a form that the checker gets wrong is the most useful one.
 

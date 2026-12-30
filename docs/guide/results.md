@@ -19,7 +19,7 @@ The badge at the top of the README shows whether they pass today.
 
 Before the first version, the code was reviewed twice and its safety once, with AI tools that had not written it and with 59 further forms that were built to mislead the program. What they found was corrected.
 
-**Not tested yet:** a large collection of forms from real offices, and a comparison with NVDA, JAWS or VoiceOver reading the same files.
+**Not tested yet:** a large collection of forms from real offices, and a comparison with NVDA, JAWS or VoiceOver reading the same files. The page and the app were tried by hand in Chromium, the base of Chrome and Edge. Firefox and Safari still have to be tried by hand.
 
 ## The app that repairs forms
 
