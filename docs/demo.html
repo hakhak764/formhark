@@ -466,6 +466,20 @@ button {
   border-radius: 3px;
   pointer-events: none;
 }
+.placing::before {
+  content: 'Press where the field belongs, or drag to set its size. Escape stops.';
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--r);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
 .placing .layer {
   cursor: crosshair;
   touch-action: none;
