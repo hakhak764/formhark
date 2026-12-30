@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.woff2 binary
+docs/check.html linguist-generated
+docs/demo.html linguist-generated
+bin/*.mjs linguist-generated
+THIRD-PARTY-NOTICES.txt linguist-generated

@@ -1,0 +1,31 @@
+name: A form that is judged wrongly
+description: The checker misses a barrier, or complains about something that is fine.
+labels: [form]
+body:
+  - type: markdown
+    attributes:
+      value: Please attach no form with private data. A description of the place is enough.
+  - type: textarea
+    id: said
+    attributes:
+      label: What did the checker say?
+    validations: { required: true }
+  - type: textarea
+    id: true
+    attributes:
+      label: What is true?
+      description: If you use a screen reader, tell us what you heard.
+    validations: { required: true }
+  - type: input
+    id: reader
+    attributes:
+      label: Screen reader and PDF program, if you used them
+  - type: input
+    id: made
+    attributes:
+      label: Program that made the PDF, if you know it
+  - type: dropdown
+    id: door
+    attributes:
+      label: Where did you check it?
+      options: [Web page, Command line]

@@ -1,0 +1,6 @@
+bin/
+docs/
+src/read/glyphdata.ts
+src/read/symbolcodes.ts
+THIRD-PARTY-NOTICES.txt
+package-lock.json

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a weakness in private
+    url: https://github.com/hakhak764/formhark/security
+    about: Please do not write about security in a public issue.

@@ -1,0 +1,32 @@
+FORMHARK DEMO: LICENSE
+Version 1.0, 30 December 2026
+
+This file is about demo.html, the demo edition of the Formhark app. It is made
+and owned by Hakim Balghouthi ("the maker"). It is not part of the open source
+checker and not under the MIT license.
+
+1. You may use the demo free of charge, privately and at work, for as long as
+   you like, to find out whether Formhark helps with your forms.
+
+2. Every page of a copy that you save carries the line "Demo copy, made with
+   Formhark". You may publish such copies with that line. You may not take the
+   line out, and you may not change the demo so that it writes none.
+
+3. You may give the demo file to others as it is, without a change and free of
+   charge.
+
+4. Your forms are yours. The maker never receives them.
+
+5. Formhark contains libraries and fonts of other people under their own
+   licenses. They are listed in the program under "Licenses". For those parts,
+   their licenses come first.
+
+6. Formhark finds and repairs many barriers in a form. It does not find all of
+   them, and it can make mistakes: a person has to read through every form
+   before it is published. It is not legal advice, not a certificate, and no
+   guarantee that a form meets a law or a standard. It is provided as it is. As
+   far as the law allows, the maker gives no warranty of any kind and is not
+   liable for damage that comes from using it. Rights that the law of your
+   country gives you, and that a contract cannot take away, stay as they are.
+
+The full edition writes no line and has its own license.

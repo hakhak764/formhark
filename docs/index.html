@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formhark: turn a flat PDF form into one a blind person can fill in</title>
+<meta name="description" content="Formhark finds the blanks in a flat PDF form, turns them into named fields and writes the tags a screen reader needs. On your own computer, with no upload.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://hakhak764.github.io/formhark/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formhark: your PDF form, ready for people who listen">
+<meta property="og:description" content="Turns a flat PDF form into one that a blind person can fill in, on your own computer. Nothing is uploaded.">
+<meta property="og:image" content="https://hakhak764.github.io/formhark/img/social-preview.png">
+<meta property="og:url" content="https://hakhak764.github.io/formhark/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main part</a>
+<header class="top">
+  <a class="brand" href="./"><img src="img/symbol-on-dark.svg" alt="" width="44" height="44"><span>Form<b>hark</b></span></a>
+  <nav aria-label="Main">
+    <a href="check.html">Free checker</a>
+    <a href="#price">Price</a>
+    <a href="#questions">Questions</a>
+    <a class="btn small" href="demo.html">Try the demo</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap split">
+    <div>
+      <h1>Your PDF form, ready for <em>people who listen.</em></h1>
+      <p class="lead">Formhark finds the blanks in a flat form, turns them into fields, names them, and writes the tags a screen reader needs. You check the result and save.</p>
+      <p class="acts"><a class="btn" href="demo.html">Try it with your own form</a> <a class="btn line" href="check.html">Only check a form, free</a></p>
+      <p class="safe">Runs on your computer. No upload, no account, no internet needed.</p>
+    </div>
+    <div class="pair">
+      <figure class="card light">
+        <figcaption>Before</figcaption>
+        <img src="img/who-before.png" alt="Part of a printed form: Full name, Phone and Mailing address, each with an empty line." width="1080" height="152">
+        <p class="say quiet">Full name Phone</p>
+        <p class="say mute">No place to type. Nothing says so.</p>
+      </figure>
+      <figure class="card dark">
+        <figcaption>After Formhark</figcaption>
+        <img src="img/who-after.png" alt="The same part of the form, now with a field on every line." width="1080" height="152">
+        <p class="say">Full name, edit, blank</p>
+        <p class="say">Phone, edit, blank</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="how">
+  <h2 id="how">Three steps, one form</h2>
+  <ol class="steps">
+    <li><h3>Open</h3><p>Open one HTML file in your browser and drop the form on it. One form, or many at once.</p></li>
+    <li><h3>Listen and correct</h3><p>See every field on the page and hear its name. Change what sounds wrong. Move, add or remove a field with the mouse or the keyboard.</p></li>
+    <li><h3>Save</h3><p>You get a new PDF and a report with the state before and after. Your original is never touched.</p></li>
+  </ol>
+  <figure class="shot">
+    <img src="img/program.png" alt="The Formhark window. Left: the page of the form with gold boxes on every blank. Right: the list of 34 fields with their names, in the order in which they are read." width="1440" height="900" loading="lazy">
+    <figcaption>The program with its sample form. The town and the form are invented.</figcaption>
+  </figure>
+</section>
+
+<section class="cream" aria-labelledby="writes">
+  <div class="wrap">
+    <h2 id="writes">What it does to the file</h2>
+    <ul class="grid">
+      <li><h3>Finds the blanks</h3><p>Lines, boxes, dotted leaders, check boxes, tables, boxes for single letters, signatures, dates.</p></li>
+      <li><h3>Names every field</h3><p>From the words printed beside, above or below it, from column heads, and from the question over a group of answers.</p></li>
+      <li><h3>Writes the structure</h3><p>Headings, paragraphs, lists, tables and the reading order, as the PDF/UA standard describes them.</p></li>
+      <li><h3>Repairs the basics</h3><p>Title, language, missing fonts, the order of the Tab key, descriptions for pictures.</p></li>
+      <li><h3>Works on fillable forms too</h3><p>Fields called “Text1” get real names. Buttons that send answers away are reported and taken out.</p></li>
+      <li><h3>Tells you what is left</h3><p>A list of what the program found and of what only a person can decide. No green light that hides a doubt.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="numbers">
+  <h2 id="numbers">Measured, with the misses</h2>
+  <p>We drew three sets of invented forms in the style of town halls, schools, clinics and courts, and counted what the program found when it saw each set <strong>for the first time</strong>. Then we used the mistakes to improve it.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="numbers">
+  <table>
+    <thead><tr><th scope="col">Set, in the order of testing</th><th scope="col">Blanks</th><th scope="col">Found on first sight</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Sixteen ordinary forms</th><td>1,169</td><td>87.6%</td></tr>
+      <tr><th scope="row">2. Twelve hard forms: typed lines, three languages, crowded tables</th><td>1,055</td><td>80.9%</td></tr>
+      <tr><th scope="row">3. Ten ordinary forms, after the corrections from sets 1 and 2</th><td>719</td><td>all 719, and 4 fields too many</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Your form can be harder than ours. That is why the program shows every field on the page before you save. The saved files of these sets also pass the machine tests of <a href="https://verapdf.org/">veraPDF</a> for PDF/UA-1, an independent checker. Not everything in the standard can be tested by a machine.</p>
+</section>
+
+<section class="cream" aria-labelledby="now">
+  <div class="wrap narrow">
+    <h2 id="now">Why offices do this now</h2>
+    <p>In the United States, the rule of the Department of Justice under Title II of the ADA covers the web content and documents of state and local governments. The dates after the change of April 2026:</p>
+    <ul class="dates">
+      <li><strong>April 26, 2027</strong> for governments that serve 50,000 people or more</li>
+      <li><strong>April 26, 2028</strong> for smaller ones and for special districts</li>
+      <li><strong>May 2027 and May 2028</strong> for clinics and others who receive money from the Department of Health and Human Services, by number of employees</li>
+    </ul>
+    <p>Old PDFs are often exempt. A form that people still use to apply for something is not. These dates were moved once and can move again, so look them up at <a href="https://www.ada.gov/">ada.gov</a> and <a href="https://www.hhs.gov/">hhs.gov</a>. This is information and no legal advice.</p>
+  </div>
+</section>
+
+<section class="wrap" id="price" aria-labelledby="price-h">
+  <h2 id="price-h">One price, paid once</h2>
+  <div class="prices">
+    <article class="price">
+      <h3>For one person</h3>
+      <p class="sum">$79</p>
+      <ul>
+        <li>On all your computers</li>
+        <li>No limit on the number of forms</li>
+        <li>For your own forms and for those of your clients</li>
+        <li>12 months of updates. The version you have keeps working.</li>
+      </ul>
+      <p class="btn off">Not on sale yet. The demo is ready.</p>
+    </article>
+    <article class="price best">
+      <h3>For an office</h3>
+      <p class="sum">$199</p>
+      <ul>
+        <li>Up to 10 people of one office, school or company</li>
+        <li>Everything from the single license</li>
+        <li>A new colleague can take the place of one who leaves</li>
+        <li>One file to hand out. No server, no accounts to manage.</li>
+      </ul>
+      <p class="btn off">Not on sale yet. The demo is ready.</p>
+    </article>
+  </div>
+  <p class="under">Prices in US dollars, before taxes. Both contain the app, a command line program for whole folders, a short guide and the license. Try the demo first: it does everything, and saved copies carry the line “Demo copy, made with Formhark”.</p>
+</section>
+
+<section class="wrap" aria-labelledby="not">
+  <h2 id="not">What it does not do</h2>
+  <ul class="nots">
+    <li><strong>No scans.</strong> A form that is only a photo of paper needs text recognition first.</li>
+    <li><strong>No protected files.</strong> Remove the password or the protection, then open the form.</li>
+    <li><strong>No right-to-left forms yet.</strong> Arabic and Hebrew forms are refused instead of damaged. The names it writes work best in English, French, Spanish and German.</li>
+    <li><strong>No certificate.</strong> A program finds only part of all barriers. Read through every form once, and if you can, ask a person who uses a screen reader.</li>
+  </ul>
+</section>
+
+<section class="wrap narrow" id="questions" aria-labelledby="q-h">
+  <h2 id="q-h">Questions</h2>
+  <details><summary>Does my form go to a server?</summary><p>No. The page itself forbids every connection, and you can switch the internet off before you open a form. That is also why it can be used for forms with sensitive content.</p></details>
+  <details><summary>What do I need to run it?</summary><p>A current Chrome, Edge, Firefox or Safari on a computer. There is nothing to install. The command line program needs Node.js 20 or newer.</p></details>
+  <details><summary>Will the form look different?</summary><p>The page stays as it is. If a font was missing from the file, a free font of the same width takes its place, so letters can look a little different. The program tells you when that happens.</p></details>
+  <details><summary>Which programs can fill in the saved form?</summary><p>The fields are ordinary PDF form fields, so the common PDF readers can fill them in. Check one saved form in the reader that your visitors use before you publish.</p></details>
+  <details><summary>Does it make us compliant?</summary><p>No program can promise that. It removes barriers that it finds, says which ones are left, and lists what a person has to check.</p></details>
+  <details><summary>Can I get my money back?</summary><p>Yes, within 30 days, if it does not help with your forms. Answer the email with your receipt.</p></details>
+  <details><summary>Is it open source?</summary><p>The checker is, under the MIT license: <a href="https://github.com/hakhak764/formhark">github.com/hakhak764/formhark</a>. The app that repairs forms is sold under its own license.</p></details>
+</section>
+
+<section class="last">
+  <div class="wrap narrow">
+    <h2>Take the form that people complain about.</h2>
+    <p>Open it in the demo and listen to it. It takes a minute, and nothing leaves your computer.</p>
+    <p><a class="btn" href="demo.html">Open the demo</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <p>Built by Hakim Balghouthi. <a href="https://github.com/hakhak764/formhark">Source of the checker</a>. <a href="demo-license.txt">License of the app</a>. Formhark is not connected with the authorities named here.</p>
+</footer>
+</body>
+</html>
