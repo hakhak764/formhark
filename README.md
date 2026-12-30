@@ -108,7 +108,7 @@ Every file is checked in a process of its own, with a time limit, so one broken 
 <summary><strong>In GitHub Actions</strong></summary>
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v6
   with: { repository: hakhak764/formhark, path: formhark }
 - run: node formhark/bin/formhark-check.mjs public/forms --json > forms.json
 ```

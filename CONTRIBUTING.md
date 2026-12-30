@@ -10,6 +10,8 @@ Thank you. The most useful thing you can send is **a form that the checker gets 
 
 ## Code
 
+You need Node.js 22 or newer to run all tests. The finished program works from version 20 on.
+
 ```bash
 npm ci
 npm run all        # types, build, tests
