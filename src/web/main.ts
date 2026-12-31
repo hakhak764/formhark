@@ -116,6 +116,7 @@ class Checker {
         pages: 0,
         fields: 0,
         problems: 1,
+        strict: true,
         verdict: title,
         verdictKind: 'unreadable',
         findings: [],
