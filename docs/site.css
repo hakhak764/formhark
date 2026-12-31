@@ -59,14 +59,12 @@ nav a:not(.btn):hover { text-decoration: underline; }
 .shot figcaption { color: var(--soft); font-size: 1rem; margin-top: .9rem; text-align: center; }
 .cream { background: var(--cream); }
 .dusk { background: linear-gradient(135deg, #132c49, var(--ink)); color: #fff; }
+.dusk .tag { color: var(--gold); font-weight: 800; margin-bottom: .4rem; }
 .dusk p, .dusk li { color: #d7e1ea; }
 .dusk :focus-visible { outline-color: #fff; }
-.dusk .split { align-items: start; }
-.dusk h3 { color: #fff; }
-.dusk table { background: transparent; }
-.dusk th, .dusk td { color: #fff; border-color: #46607a; background: transparent; }
-.dusk .tag { color: var(--gold); font-weight: 800; margin-bottom: .4rem; }
-.dusk .fine { font-size: 1rem; }
+.phone img { width: min(20rem, 78%); margin: 0 auto -9rem; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .55)); }
+.dusk .split { padding-bottom: 0; align-items: end; overflow: hidden; }
+.dusk .split > div { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
 .ticks { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
 .ticks li { padding-left: 1.9rem; position: relative; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: .5rem; width: 1rem; height: .5rem; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold); transform: rotate(-45deg); }
