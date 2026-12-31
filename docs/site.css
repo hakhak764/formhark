@@ -58,6 +58,18 @@ nav a:not(.btn):hover { text-decoration: underline; }
 .shot img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(11, 31, 51, .22); }
 .shot figcaption { color: var(--soft); font-size: 1rem; margin-top: .9rem; text-align: center; }
 .cream { background: var(--cream); }
+.dusk { background: linear-gradient(135deg, #132c49, var(--ink)); color: #fff; }
+.dusk p, .dusk li { color: #d7e1ea; }
+.dusk :focus-visible { outline-color: #fff; }
+.dusk .split { align-items: start; }
+.dusk h3 { color: #fff; }
+.dusk table { background: transparent; }
+.dusk th, .dusk td { color: #fff; border-color: #46607a; background: transparent; }
+.dusk .tag { color: var(--gold); font-weight: 800; margin-bottom: .4rem; }
+.dusk .fine { font-size: 1rem; }
+.ticks { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.ticks li { padding-left: 1.9rem; position: relative; }
+.ticks li::before { content: ''; position: absolute; left: 0; top: .5rem; width: 1rem; height: .5rem; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold); transform: rotate(-45deg); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 2.6rem; }
 .grid li { border-top: 4px solid var(--gold); padding-top: 1rem; }
 .scroll { overflow-x: auto; margin: 1.6rem 0; }

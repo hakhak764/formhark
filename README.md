@@ -18,7 +18,8 @@ A free checker that answers in seconds, on your own computer.</p>
   <a href="https://hakhak764.github.io/formhark/check.html"><strong>Open the checker</strong></a> ·
   <a href="https://hakhak764.github.io/formhark/">Home page</a> ·
   <a href="docs/guide/checks.md">What it checks</a> ·
-  <a href="docs/guide/results.md">Test results</a>
+  <a href="docs/guide/results.md">Test results</a> ·
+  <a href="docs/guide/purchasing.md">For purchasing and IT</a>
 </p>
 
 ---
@@ -121,11 +122,11 @@ Every file is checked in a process of its own, with a time limit, so one broken 
 - **No scans.** It says that a page is only a picture. It does not read the picture.
 - **No protected files.** Remove the password first.
 - **It imitates no particular screen reader.** NVDA, JAWS and VoiceOver each word things in their own way.
-- **It is new.** Until now it was tried on invented forms and on forms made to break it, not on a large collection from real offices. If it is wrong about your form, [please say so](https://github.com/hakhak764/formhark/issues/new/choose), without attaching private data.
+- **It is new.** It was run over some 900 public PDF files and over forms made to break it. No screen reader and no blind person has confirmed its words yet. If it is wrong about your form, [please say so](https://github.com/hakhak764/formhark/issues/new/choose), without attaching private data.
 
 ## And who repairs the form?
 
-You can, by hand, with a good PDF editor. Or with **[Formhark](https://hakhak764.github.io/formhark/)**, the app by the same maker: it finds the blanks in a flat form, turns them into named fields and writes the tags, also on your own computer. The app is sold and is not part of this repository. Its [demo](https://hakhak764.github.io/formhark/demo.html) is free and does everything; saved copies carry a line that says so.
+You can, by hand, with a good PDF editor. Or with **[Formhark](https://hakhak764.github.io/formhark/)**, the app by the same maker: it finds the blanks in a flat form, turns them into named fields and writes the tags, also on your own computer. It can write the same form as a web page for the phone: [see a sample](https://hakhak764.github.io/formhark/sample-web-form.html). The app is sold and is not part of this repository. Its [demo](https://hakhak764.github.io/formhark/demo.html) is free and does everything; saved copies carry a line that says so.
 
 ## Privacy
 

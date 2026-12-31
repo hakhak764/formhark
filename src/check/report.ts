@@ -10,6 +10,8 @@ export interface ReportInput {
   before: CheckResult;
   after?: CheckResult;
   human?: boolean[];
+  /** the form was changed after these checks */
+  stale?: boolean;
   notes?: string[];
   /** what the file did by itself or sent somewhere: taken out, and left in */
   active?: { removed: string[]; kept: string[] };
@@ -85,7 +87,7 @@ ${
 ${list(last)}
 <h2>What a person has to check</h2>
 <p>A program finds only part of all barriers. These points need a person.</p>
-<ul>${HUMAN_CHECKS.map((h, i) => `<li>${done[i] ? '<strong>Done:</strong>' : '<strong>Open:</strong>'} ${esc(h)}</li>`).join('\n')}</ul>
+${r.stale ? '<p><strong>The form was changed after these checks.</strong></p>' : ''}<ul>${HUMAN_CHECKS.map((h, i) => `<li>${done[i] ? '<strong>Done:</strong>' : '<strong>Open:</strong>'} ${esc(h)}</li>`).join('\n')}</ul>
 ${r.notes?.length ? `<h2>Notes about this file</h2><ul>${r.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
 ${does(r.active)}
 <h2>What a screen reader says</h2>

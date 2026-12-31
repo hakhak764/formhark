@@ -50,6 +50,7 @@ export interface PathItem {
   color: RGB;
   scolor: RGB;
   lw: number;
+  /** drawn in short strokes */ dash?: boolean;
   shading?: boolean;
 }
 export interface ImageItem {
@@ -101,6 +102,7 @@ interface GS {
   fill: RGB;
   stroke: RGB;
   lw: number;
+  dash: boolean;
   font?: FontInfo;
   fs: number;
   tc: number;
@@ -290,7 +292,7 @@ function run(
   out.ctxs.push(cx);
   let g: GS = g0
     ? { ...g0, ctm: base }
-    : { ctm: base, fill: [0, 0, 0], stroke: [0, 0, 0], lw: 1, fs: 1, tc: 0, tw: 0, tz: 1, tl: 0, tr: 0, tm: 0 };
+    : { ctm: base, fill: [0, 0, 0], stroke: [0, 0, 0], lw: 1, dash: false, fs: 1, tc: 0, tw: 0, tz: 1, tl: 0, tr: 0, tm: 0 };
   const stack: GS[] = [];
   let tm: Mat = I,
     tlm: Mat = I;
@@ -384,6 +386,9 @@ function run(
         break;
       case 'w':
         g.lw = num(a[0]);
+        break;
+      case 'd':
+        g.dash = a[0]?.t === 'arr' && a[0].v.some((x) => num(x) > 0);
         break;
       case 'g':
       case 'rg':
@@ -605,6 +610,7 @@ function run(
             color: g.fill,
             scolor: g.stroke,
             lw: g.lw * sc,
+            dash: st && !fi && g.dash,
           });
           cx.painted.add(i);
         }
@@ -907,4 +913,20 @@ function split(out: PageContent, cx: Ctx, op: number, ps: Piece[], g: GS, end: M
     if (kind[k] !== kind[k - 1] || (kind[k] === 'check' && CHECK.test(U(k))) || (gap > em * 1.1 && gap > 5) || back) flush(k);
   }
   flush(gl.length);
+}
+
+/** Pages whose words were turned into outlines: letters for the eye, nothing for a screen reader. */
+export function drawnWords(p: PageContent): boolean {
+  let chars = 0,
+    shapes = 0;
+  for (const x of p.items) {
+    if (x.kind === 'text' && !x.hidden) chars += x.text.trim().length;
+    if (x.kind === 'path' && x.fill)
+      for (const q of x.subs) {
+        const w = q.box.x1 - q.box.x0,
+          h = q.box.y1 - q.box.y0;
+        if (q.curve && !q.round && !q.frame && h > 2 && h < 30 && w < 30) shapes++;
+      }
+  }
+  return shapes > 200 && shapes > chars * 0.8;
 }

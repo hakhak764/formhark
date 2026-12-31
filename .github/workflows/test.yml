@@ -17,6 +17,8 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-node@v6
         with: { node-version: '${{ matrix.node }}', cache: npm }
+      - name: Nothing in here that does not belong here
+        run: node tools/clean.mjs
       - run: npm ci --ignore-scripts
       - run: npm rebuild esbuild
       - run: npm run check

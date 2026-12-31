@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formhark: turn a flat PDF form into one a blind person can fill in</title>
-<meta name="description" content="Formhark finds the blanks in a flat PDF form, turns them into named fields and writes the tags a screen reader needs. On your own computer, with no upload.">
+<meta name="description" content="Formhark finds the blanks in a flat PDF form, turns them into named fields and writes the tags a screen reader needs. It also makes a web page of the form. On your own computer, no upload.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://hakhak764.github.io/formhark/">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@
   <div class="wrap split">
     <div>
       <h1>Your PDF form, ready for <em>people who listen.</em></h1>
-      <p class="lead">Formhark finds the blanks in a flat form, turns them into fields, names them, and writes the tags a screen reader needs. You check the result and save.</p>
+      <p class="lead">Formhark finds the blanks in a flat form, turns them into fields, names them, and writes the tags a screen reader needs. You check the result and save it as a PDF, and as a web page for the phone.</p>
       <p class="acts"><a class="btn" href="demo.html">Try it with your own form</a> <a class="btn line" href="check.html">Only check a form, free</a></p>
       <p class="safe">Runs on your computer. No upload, no account, no internet needed.</p>
     </div>
@@ -58,12 +58,43 @@
   <ol class="steps">
     <li><h3>Open</h3><p>Open one HTML file in your browser and drop the form on it. One form, or many at once.</p></li>
     <li><h3>Listen and correct</h3><p>See every field on the page and hear its name. Change what sounds wrong. Move, add or remove a field with the mouse or the keyboard.</p></li>
-    <li><h3>Save</h3><p>You get a new PDF and a report with the state before and after. Your original is never touched.</p></li>
+    <li><h3>Save</h3><p>You get a new PDF, a report with the state before and after, and a web page of the form if you want one. Your original is never touched.</p></li>
   </ol>
   <figure class="shot">
     <img src="img/program.png" alt="The Formhark window. Left: the page of the form with gold boxes on every blank. Right: the list of 34 fields with their names, in the order in which they are read." width="1440" height="900" loading="lazy">
     <figcaption>The program with its sample form. The town and the form are invented.</figcaption>
   </figure>
+</section>
+
+<section class="dusk" aria-labelledby="new">
+  <div class="wrap split">
+    <div>
+      <p class="tag">New in 1.1</p>
+      <h2 id="new">The same form, as a web page</h2>
+      <p>A PDF is hard to fill in on a phone. So Formhark also writes the form as one HTML file for your own website. People type their answers there, and the page gives them the finished PDF, filled in and ready to hand in.</p>
+      <ul class="ticks">
+        <li>Built for the phone, the keyboard and the screen reader</li>
+        <li>Says what is missing, at the field and in a list</li>
+        <li>Sends nothing. The answers stay on the device of the person.</li>
+        <li>Offers to clear the answers after saving, for the computer in the library</li>
+      </ul>
+      <p class="acts"><a class="btn" href="sample-web-form.html">Open a sample web form</a></p>
+    </div>
+    <div>
+      <h3>And a record of the work</h3>
+      <p>Offices are often asked to show what they did about their forms. Formhark keeps one table for all of them: what was wrong, what was repaired, what is left, who prepared the form, who checked it, and when. It opens in Excel and other spreadsheet programs.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Example of the record">
+      <table>
+        <thead><tr><th scope="col">Form</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Checked by</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Event permit</th><td>5 barriers</td><td>none found</td><td>M. Reyes</td></tr>
+          <tr><th scope="row">Library card</th><td>4 barriers</td><td>1 left</td><td>not yet</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="fine">An invented example. The real table has more columns.</p>
+    </div>
+  </div>
 </section>
 
 <section class="cream" aria-labelledby="writes">
@@ -82,18 +113,18 @@
 
 <section class="wrap" aria-labelledby="numbers">
   <h2 id="numbers">Measured, with the misses</h2>
-  <p>We drew three sets of invented forms in the style of town halls, schools, clinics and courts, and counted what the program found when it saw each set <strong>for the first time</strong>. Then we used the mistakes to improve it.</p>
+  <p>We took public forms that offices had already made fillable (tax, court, immigration, benefits), removed their fields, and let Formhark find them again. The count is from the moment when it saw each form <strong>for the first time</strong>.</p>
   <div class="scroll" tabindex="0" role="region" aria-labelledby="numbers">
   <table>
-    <thead><tr><th scope="col">Set, in the order of testing</th><th scope="col">Blanks</th><th scope="col">Found on first sight</th></tr></thead>
+    <thead><tr><th scope="col">Real public forms, on first sight</th><th scope="col">Places to fill in</th><th scope="col">Version 1.0</th><th scope="col">Version 1.1</th></tr></thead>
     <tbody>
-      <tr><th scope="row">1. Sixteen ordinary forms</th><td>1,169</td><td>87.6%</td></tr>
-      <tr><th scope="row">2. Twelve hard forms: typed lines, three languages, crowded tables</th><td>1,055</td><td>80.9%</td></tr>
-      <tr><th scope="row">3. Ten ordinary forms, after the corrections from sets 1 and 2</th><td>719</td><td>all 719, and 4 fields too many</td></tr>
+      <tr><th scope="row">26 forms</th><td>2,316</td><td>61.0%</td><td>84.4%</td></tr>
+      <tr><th scope="row">29 other forms, after the corrections from the first set</th><td>3,910</td><td>65.1%</td><td>90.3%</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Your form can be harder than ours. That is why the program shows every field on the page before you save. The saved files of these sets also pass the machine tests of <a href="https://verapdf.org/">veraPDF</a> for PDF/UA-1, an independent checker. Not everything in the standard can be tested by a machine.</p>
+  <p>So on a crowded government form, expect to add about one field in ten by hand. Simple forms come out better: in ten invented forms of the kind that a town or a school uses, 1.0 found all 719 places and drew 4 too many. The program shows every field on the page before you save.</p>
+  <p>The saved files are tested by <a href="https://verapdf.org/">veraPDF</a>, an independent checker for PDF/UA-1, the standard for accessible PDFs. <a href="https://github.com/hakhak764/formhark/blob/main/docs/guide/results.md">All numbers and how we got them</a>.</p>
 </section>
 
 <section class="cream" aria-labelledby="now">
@@ -135,7 +166,7 @@
       <p class="btn off">Not on sale yet. The demo is ready.</p>
     </article>
   </div>
-  <p class="under">Prices in US dollars, before taxes. Both contain the app, a command line program for whole folders, a short guide and the license. Try the demo first: it does everything, and saved copies carry the line “Demo copy, made with Formhark”.</p>
+  <p class="under">Prices in US dollars, before taxes. Both contain the app, a command line program for whole folders, a short guide and the license. The web forms that you make are yours to publish, also after the 12 months. Try the demo first: it does everything, and saved copies carry the line “Demo copy, made with Formhark”.</p>
 </section>
 
 <section class="wrap" aria-labelledby="not">
@@ -144,6 +175,8 @@
     <li><strong>No scans.</strong> A form that is only a photo of paper needs text recognition first.</li>
     <li><strong>No protected files.</strong> Remove the password or the protection, then open the form.</li>
     <li><strong>No right-to-left forms yet.</strong> Arabic and Hebrew forms are refused instead of damaged. The names it writes work best in English, French, Spanish and German.</li>
+    <li><strong>No collecting of answers.</strong> The web page hands a filled PDF to the person. It does not send it to you, and it has no electronic signature or payment.</li>
+    <li><strong>Not tried yet with every reader.</strong> We tested it by keyboard and with automatic tools. A full pass with NVDA, JAWS and VoiceOver is still to come.</li>
     <li><strong>No certificate.</strong> A program finds only part of all barriers. Read through every form once, and if you can, ask a person who uses a screen reader.</li>
   </ul>
 </section>
@@ -152,6 +185,8 @@
   <h2 id="q-h">Questions</h2>
   <details><summary>Does my form go to a server?</summary><p>No. The page itself forbids every connection, and you can switch the internet off before you open a form. That is also why it can be used for forms with sensitive content.</p></details>
   <details><summary>What do I need to run it?</summary><p>A computer with a current Chrome or Edge, which is where it was tried. Firefox and Safari should work too: try the free demo there first. There is nothing to install. The command line program needs Node.js 20 or newer.</p></details>
+  <details><summary>Our purchasing office asks about security and accessibility. Do you have papers?</summary><p>Yes, <a href="https://github.com/hakhak764/formhark/blob/main/docs/guide/purchasing.md">one page for them</a>: where the program runs, what it sends (nothing), and how accessible it is itself, point by point, with what we have not tested.</p></details>
+  <details><summary>How do I put the web form on our website?</summary><p>Upload the HTML file like a picture or a PDF and link to it. It is one file and needs no database and no server program. Some website systems do not take HTML files, so ask the person who looks after yours.</p></details>
   <details><summary>Will the form look different?</summary><p>The page stays as it is. If a font was missing from the file, a free font of the same width takes its place, so letters can look a little different. The program tells you when that happens.</p></details>
   <details><summary>Which programs can fill in the saved form?</summary><p>The fields are ordinary PDF form fields, so the common PDF readers can fill them in. Check one saved form in the reader that your visitors use before you publish.</p></details>
   <details><summary>Does it make us compliant?</summary><p>No program can promise that. It removes barriers that it finds, says which ones are left, and lists what a person has to check.</p></details>

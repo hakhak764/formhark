@@ -320,6 +320,9 @@ export class FontInfo {
   bold: boolean;
   italic: boolean;
   embedded: boolean;
+  private file?: PDFDict;
+  private identity = false;
+  private count?: number;
   composite: boolean;
   dict: PDFDict;
   private enc: string[] = [];
@@ -355,6 +358,8 @@ export class FontInfo {
       this.dw = nu(get(ctx, d, 'DW'), 1000) / 1000;
       const e = get(ctx, dict, 'Encoding');
       const es = streamBytes(e);
+      this.identity = !es && /^Identity/.test(nm(e) ?? '') && !(get(ctx, d, 'CIDToGIDMap') instanceof PDFStream);
+      this.file = fd;
       if (es) {
         const c = parseCMap(latin(es));
         this.cid = c.cid;
@@ -389,6 +394,23 @@ export class FontInfo {
     this.embedded =
       this.subtype === 'Type3' ||
       !!(fd && (fd.get(PDFName.of('FontFile')) || fd.get(PDFName.of('FontFile2')) || fd.get(PDFName.of('FontFile3'))));
+  }
+  /** A sign that the font has no shape for: readers show an empty box or nothing. Only told for fonts that count their shapes. */
+  shapeless(code: number): boolean {
+    if (!this.composite || !this.embedded || !this.identity) return false;
+    if (this.count === undefined) {
+      this.count = 0;
+      const b = streamBytes(get(this.ctx, this.file, 'FontFile2'));
+      if (b && b.length > 12) {
+        const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+        for (let i = 0, o = 12; i < v.getUint16(4) && o + 16 <= b.length; i++, o += 16)
+          if (v.getUint32(o) === 0x6d617870) {
+            const at = v.getUint32(o + 8);
+            if (at + 6 <= b.length) this.count = v.getUint16(at + 4);
+          }
+      }
+    }
+    return code === 0 || (this.count > 0 && code >= this.count);
   }
   private simple(base: string, fd: PDFDict | undefined) {
     const ctx = this.ctx,

@@ -2,7 +2,7 @@
 import { PDFDocument, PDFDict, PDFName, PDFArray, PDFStream } from '@cantoo/pdf-lib';
 import { get, look, nm, nu, streamBytes } from '../read/fonts';
 import { listWidgets, rectOf, str, goodName, RawWidget } from '../read/forms';
-import { readPage, PageContent, TextSeg } from '../read/interpret';
+import { readPage, PageContent, TextSeg, drawnWords } from '../read/interpret';
 import type { FontInfo } from '../read/fonts';
 import { Tree, TagNode, readTags, eachTag } from '../read/tags';
 import { area, Box, cx, cy, overlapX } from '../read/geom';
@@ -34,7 +34,12 @@ export interface CheckResult {
   /** what the file says about itself */
   title?: string;
   lang?: string;
+  /** no barrier for a reader, but against the letter of PDF/UA: the mark of the standard is not for this file */
+  strict: boolean;
 }
+
+/** a letter that can be said; some programs write zeros where they know none */
+const SAYS = /[^\0\ufeff\ufffe\ufffd]/;
 
 /** What no program can decide. Shown under every result. */
 export const HUMAN_CHECKS = [
@@ -108,6 +113,7 @@ const unreadable = (name: string, title: string, meaning: string): CheckResult =
   problems: 1,
   verdict: title,
   verdictKind: 'unreadable',
+  strict: true,
   spoken: [],
   findings: [{ id: 'open', status: 'problem', title, meaning, rule: '' }],
 });
@@ -416,7 +422,18 @@ async function check(bytes: Uint8Array, name: string, opt: CheckOptions): Promis
       'WCAG 1.1.1, 1.4.5',
       { pages: scans.map((x) => x.i) },
     );
-  } else if (visible.some((v) => v.length))
+  }
+  const drawn = contents.map((p, i) => (drawnWords(p) ? i : -1)).filter((i) => i >= 0);
+  if (drawn.length)
+    add(
+      scans.length ? 'drawn' : 'scan',
+      'problem',
+      `On ${s(drawn.length, 'page')} the words are drawn as shapes.`,
+      'They look like letters, but they are no text. A screen reader stays silent there. Export the form again with its fonts kept.',
+      'WCAG 1.1.1, 1.4.5',
+      { pages: drawn },
+    );
+  else if (!scans.length && visible.some((v) => v.length))
     add('scan', 'ok', 'The text is real text, not a picture.', 'It can be read out, enlarged and copied.', 'WCAG 1.4.5');
   const mute = new Map<string, number[]>();
   contents.forEach((p, i) => {
@@ -426,7 +443,7 @@ async function check(bytes: Uint8Array, name: string, opt: CheckOptions): Promis
       for (const g of p.ctxs[t.ctx].pieces.get(t.op)?.slice(t.p0, t.p1) ?? [])
         if ('g' in g) {
           e[0]++;
-          if (!g.g.uni || g.g.uni === '\ufffd') e[1]++;
+          if (!SAYS.test(g.g.uni)) e[1]++;
         }
       n.set(t.font, e);
     }
@@ -441,6 +458,31 @@ async function check(bytes: Uint8Array, name: string, opt: CheckOptions): Promis
       'It looks right on screen, and a screen reader says nothing or says nonsense.',
       'WCAG 1.3.1 · PDF/UA-1 7.21.7',
       { pages: pagesOf([...mute.values()].flat()), examples: few([...mute.keys()]) },
+    );
+
+  // single signs without a letter or without a shape, also among the spaces
+  const odd = new Map<string, number[]>();
+  let strange = 0;
+  let bare = false;
+  contents.forEach((p, i) => {
+    for (const t of p.items) {
+      if (t.kind !== 'text') continue;
+      if (!t.font.embedded && !t.hidden) bare = true;
+      for (const g of p.ctxs[t.ctx].pieces.get(t.op)?.slice(t.p0, t.p1) ?? []) {
+        if (!('g' in g) || (SAYS.test(g.g.uni) && !t.font.shapeless(g.g.code))) continue;
+        strange++;
+        odd.set(t.font.name || 'a font', [...(odd.get(t.font.name || 'a font') ?? []), i]);
+      }
+    }
+  });
+  if (strange && !mute.size)
+    add(
+      'letters',
+      'look',
+      `${s(strange, 'sign')} in the text ${strange === 1 ? 'has' : 'have'} no letter or no shape in ${strange === 1 ? 'its' : 'their'} font.`,
+      'Often a bullet or an empty box. A screen reader says nothing there. If it matters, type it again in the program that made the form.',
+      'PDF/UA-1 7.21.7, 7.21.8',
+      { pages: pagesOf([...odd.values()].flat()), examples: few([...odd.keys()]) },
     );
 
   /* structure */
@@ -548,7 +590,7 @@ async function check(bytes: Uint8Array, name: string, opt: CheckOptions): Promis
   const badShare = live.length ? live.filter((w) => !goodName(w.label)).length / live.length : 0;
   const blocked =
     (has('fields') && !live.length) ||
-    (has('scan') && scans.length === contents.length) ||
+    (scans.length + drawn.length > 0 && scans.length + drawn.length === contents.length) ||
     badShare > 0.5 ||
     (has('locked') && o.restricted);
   const order: Status[] = ['problem', 'look', 'ok'];
@@ -562,6 +604,7 @@ async function check(bytes: Uint8Array, name: string, opt: CheckOptions): Promis
     spoken,
     title: title || undefined,
     lang: lang || undefined,
+    strict: strange > 0 || bare,
     verdictKind: blocked ? 'blocked' : problems ? 'barriers' : 'clean',
     verdict: blocked
       ? 'A person who uses a screen reader cannot fill in this form.'

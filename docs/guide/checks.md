@@ -26,6 +26,7 @@ The first line of a result sums it up. *Cannot fill in this form* means that the
 | A radio button that stands alone | A round button without a second one | | WCAG 1.3.1 |
 | Scanned page | One picture covers the page and there is no text | | WCAG 1.1.1, 1.4.5 |
 | Text without letters behind it | The font does not say which letter a sign stands for | | PDF/UA-1 7.21.7 |
+| Signs that cannot be trusted | A sign has no letter that can be spoken, or no shape in the font | Ornaments that say nothing anyway | PDF/UA-1 7.21.7, 7.21.8 |
 
 ## Is it in order?
 
