@@ -27,9 +27,9 @@ Two papers in one: what we know about the accessibility of Formhark itself, and 
 
 This follows the order of the WCAG tables in a VPAT, without being one. It covers three things: the **app** (Formhark.html), the **checker** on this website, and the **web page of a form** that the app makes.
 
-How it was looked at: by the maker, with automatic tests that run with every change (every control has a name, all work can be done with the keyboard, errors are tied to their fields), with measured contrast, and by hand with the keyboard in Chromium.
+How it was looked at: by the maker, with automatic tests that run with every change (every control has a name, all work can be done with the keyboard, errors are tied to their fields), with measured contrast, and by hand in Chromium: the app with the keyboard, the web page of a form at the width of a phone, filled in, saved and cleared.
 
-**Not tested yet:** a full pass with NVDA, JAWS or VoiceOver, and Firefox and Safari. Where a line says *supports*, it means: built for it and tested as described above.
+**Not tested yet:** a full pass with NVDA, JAWS or VoiceOver, Firefox and Safari, and a real phone in the hand. Where a line says *supports*, it means: built for it and tested as described above.
 
 | WCAG 2.2, levels A and AA | App and checker | Web page of a form | Remarks |
 |---|---|---|---|

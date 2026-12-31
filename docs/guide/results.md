@@ -52,4 +52,4 @@ The tests in this repository check, among other things, that
 
 The badge at the top of the README shows whether they pass today. The code of each version was also reviewed by AI tools that had not written it. For version 1.1 they found twelve faults, all corrected before the release, each with a test that keeps it away.
 
-**Not tested yet:** NVDA, JAWS or VoiceOver reading the saved files, Adobe Acrobat, and Firefox and Safari by hand. The page and the app were tried by hand in Chromium, the base of Chrome and Edge.
+**Not tested yet:** NVDA, JAWS or VoiceOver reading the saved files, Adobe Acrobat, a real phone, and Firefox and Safari by hand. The page and the app were tried by hand in Chromium, the base of Chrome and Edge.
