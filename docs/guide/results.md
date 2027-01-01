@@ -6,10 +6,10 @@ Every number here says whether the program had seen the forms before. Only the f
 
 In December 2026 we took public forms that are already fillable (tax, court, immigration, benefits), removed their fields, and let the app find them again. The fields of the office are the answer key. These files are not part of this repository.
 
-| Set, on first sight | Places to fill in | Version 1.0 found | Version 1.1 found |
-|---|---|---|---|
-| 26 forms | 2,316 | 61.0% | 84.4% |
-| 29 other forms, after the corrections from the first set | 3,910 | 65.1% | 90.3% |
+| Set, on first sight                                      | Places to fill in | Version 1.0 found | Version 1.1 found |
+| -------------------------------------------------------- | ----------------- | ----------------- | ----------------- |
+| 26 forms                                                 | 2,316             | 61.0%             | 84.4%             |
+| 29 other forms, after the corrections from the first set | 3,910             | 65.1%             | 90.3%             |
 
 What this means for you: on a crowded government form expect about one place in ten that you add by hand, and about one field in twenty that you remove. Simple forms of a town or a school come out better.
 
@@ -29,11 +29,11 @@ What else we counted, on 109 real files, after the corrections (so not first sig
 
 Three sets of forms, drawn one after the other, each counted on first sight with version 1.0:
 
-| Set | Places | Found | Fields too many |
-|---|---|---|---|
-| 1. Sixteen ordinary forms | 1,169 | 87.6% | |
-| 2. Twelve hard forms: typed lines, three languages, crowded tables | 1,055 | 80.9% | |
-| 3. Ten ordinary forms, after the corrections from sets 1 and 2 | 719 | 719 | 4 |
+| Set                                                                | Places | Found | Fields too many |
+| ------------------------------------------------------------------ | ------ | ----- | --------------- |
+| 1. Sixteen ordinary forms                                          | 1,169  | 87.6% |                 |
+| 2. Twelve hard forms: typed lines, three languages, crowded tables | 1,055  | 80.9% |                 |
+| 3. Ten ordinary forms, after the corrections from sets 1 and 2     | 719    | 719   | 4               |
 
 In set 3, 91.4% of the names were the ones that a person had written down beforehand. The others were longer, shorter or wrong, which is why the app shows every name before it saves.
 

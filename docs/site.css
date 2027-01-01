@@ -87,6 +87,8 @@ td { font-weight: 800; }
 .price li::before { content: ''; position: absolute; left: 0; top: .35rem; width: 1.15rem; height: 1.15rem; border-radius: 5px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23ffc72c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 90% no-repeat; }
 .price .btn { text-align: center; }
 .under { margin-top: 1.5rem; color: var(--soft); }
+.elsewhere { margin-top: 2.4rem; border-left: 6px solid var(--gold); padding-left: 1.4rem; }
+.elsewhere p + p { margin-top: .7rem; }
 .nots { display: grid; gap: 1rem; max-width: 52rem; }
 .nots li { border-left: 6px solid var(--line); padding-left: 1.1rem; }
 details { border-bottom: 1px solid var(--line); }

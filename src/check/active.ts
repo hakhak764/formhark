@@ -20,6 +20,8 @@ export interface Active {
   kept: string[];
   /** buttons that have nothing to do any more */
   dead: Set<PDFDict>;
+  /** actions that were looked at and may stay */
+  fine: Set<PDFDict>;
 }
 /** Commands with which a script reaches out of the form. */
 const REACH =
@@ -38,15 +40,122 @@ const WORDS = new Set(
   util printd printf printx scand app alert beep
   print getPrintParams bUI bSilent bShrinkToFit nStart nEnd resetForm calculateNow setFocus dirty`.split(/\s+/),
 );
+/** Behind these words a "/" begins a pattern and not a division. */
+const BEFORE_PATTERN = /^(return|typeof|case|in|of|else|do|void|delete|throw|new|instanceof)$/;
+/**
+ * The script without its texts, patterns and remarks, which become a 0. Read sign by sign as JavaScript reads it, because a script
+ * that is read in another way can hide words. Undefined when it cannot be read for certain, or picks a member by a text.
+ */
+function bareOf(src: string): string | undefined {
+  // marks of old remarks, templates, and letters written as numbers outside a text
+  if (/<!--|-->|`/.test(src)) return undefined;
+  const end = (c: string | undefined) => c === undefined || c === '\n' || c === '\r' || c === '\u2028' || c === '\u2029';
+  let out = '';
+  /** what stands before: a value, a word, an open place, or something that can be both */
+  let prev: 'value' | 'open' | 'unsure' = 'open';
+  let word = '';
+  const round: boolean[] = [];
+  const square: number[] = [];
+  for (let i = 0; i < src.length;) {
+    const c = src[i];
+    if (/[\s\ufeff]/.test(c)) {
+      out += end(c) ? '\n' : ' ';
+      i++;
+      continue;
+    }
+    if (c === '/' && src[i + 1] === '/') {
+      while (!end(src[i])) i++;
+      continue;
+    }
+    if (c === '/' && src[i + 1] === '*') {
+      const e = src.indexOf('*/', i + 2);
+      if (e < 0) return undefined;
+      out += /[\n\r\u2028\u2029]/.test(src.slice(i, e)) ? '\n' : ' ';
+      i = e + 2;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      let k = i + 1;
+      for (; src[k] !== c; k++) {
+        if (src[k] === '\\') k++;
+        // in a text, the two rare line ends are ordinary signs
+        else if (src[k] === undefined || src[k] === '\n' || src[k] === '\r') return undefined;
+      }
+      i = k + 1;
+      out += ' 0 ';
+      // this["name"] reaches what this.name reaches, and a text can be written so that nobody recognizes it
+      if (square.length && square[square.length - 1]) return undefined;
+      prev = 'value';
+      word = '';
+      continue;
+    }
+    if (c === '/') {
+      if (prev === 'unsure') return undefined;
+      if (prev === 'open') {
+        let set = false;
+        let k = i + 1;
+        for (; set || src[k] !== '/'; k++) {
+          if (end(src[k])) return undefined;
+          if (src[k] === '\\') {
+            if (end(src[++k])) return undefined;
+          } else if (src[k] === '[') set = true;
+          else if (src[k] === ']') set = false;
+        }
+        k++;
+        while (/[a-z]/i.test(src[k] ?? '')) k++;
+        i = k;
+        out += ' 0 ';
+        prev = 'value';
+      } else {
+        out += '/';
+        i++;
+        prev = 'open';
+      }
+      word = '';
+      continue;
+    }
+    const w = /^[\p{L}\p{N}_$]+/u.exec(src.slice(i, i + 200))?.[0];
+    if (w) {
+      // a number that runs into a word
+      if (/^\d/.test(w) && !/^(\d+(e\d*)?|0x[\da-f]+)$/i.test(w)) return undefined;
+      // a name after a point is a member, whatever it is called
+      const member = /\.\s*$/.test(out);
+      out += w;
+      i += w.length;
+      word = w;
+      prev = !member && BEFORE_PATTERN.test(w) ? 'open' : 'value';
+      continue;
+    }
+    if (c === '(') {
+      round.push(/^(if|while|for|with)$/.test(word) && !new RegExp(`\\.\\s*${word}\\s*$`).test(out));
+      prev = 'open';
+    } else if (c === ')') prev = round.pop() ? 'open' : 'value';
+    else if (c === '[') {
+      square.push(prev === 'open' ? 0 : 1);
+      prev = 'open';
+    } else if (c === ']') {
+      square.pop();
+      prev = 'value';
+    } else if (c === '}') prev = 'unsure';
+    else if ((c === '+' || c === '-') && src[i + 1] === c) {
+      out += c + c;
+      i += 2;
+      prev = 'unsure';
+      word = '';
+      continue;
+    } else prev = 'open';
+    word = '';
+    out += c;
+    i++;
+  }
+  return out;
+}
 /** The words of a script outside its texts and remarks; undefined when it is written in a way that hides them. */
 const wordsOf = (src: string): { used: Set<string>; own: Set<string> } | undefined => {
   if (src.length > 60_000 || src === '?') return undefined;
-  const bare = src.replace(
-    /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\*[\s\S]*?\*\/|\/\/[^\n\r]*|([(,=:!&|]\s*)\/(?![*/])(?:\\.|[^/\\\n])+\/[gimsuy]*/g,
-    (_, lead?: string) => (lead ?? '') + '0',
-  );
+  const bare = bareOf(src);
   // brackets that pick a member by a name put together on the spot, escapes and templates
-  if (/[\\`"'#@]/.test(bare) || /\[(?!\s*(\d+\s*)?\])(?![\s\d.,]*\])/.test(bare)) return undefined;
+  if (bare === undefined || /[\\`"'#@]/.test(bare) || /\[(?!\s*(\d+\s*)?\])(?![\s\d.,]*\])/.test(bare)) return undefined;
   const used = new Set(bare.replace(/\b\d[\w.]*/g, '0').match(/[\p{L}_$][\p{L}\p{N}_$]*/gu) ?? []);
   // a name of its own is only its own when it stands alone, never as a part of something else
   for (const m of bare.matchAll(/\.\s*([\p{L}_$][\p{L}\p{N}_$]*)/gu)) if (!WORDS.has(m[1])) return undefined;
@@ -87,6 +196,7 @@ function sweep(pdf: PDFDocument, cut: boolean): Active {
   const gone = new Map<string, number>();
   const kept = new Map<string, number>();
   const dead = new Set<PDFDict>();
+  const fine = new Set<PDFDict>();
   const note = (m: Map<string, number>, s: string) => m.set(s, (m.get(s) ?? 0) + 1);
   const code = (a: PDFDict) => {
     const j = get(c, a, 'JS');
@@ -102,6 +212,11 @@ function sweep(pdf: PDFDocument, cut: boolean): Active {
   /** true: the action has to go */
   const judge = (a: unknown, script: 'field' | 'other'): boolean => {
     if (!(a instanceof PDFDict)) return false;
+    const go = bad(a, script);
+    if (!go) fine.add(a);
+    return go;
+  };
+  const bad = (a: PDFDict, script: 'field' | 'other'): boolean => {
     const s = nm(get(c, a, 'S')) ?? '';
     if (s === 'JavaScript') {
       const txt = code(a);
@@ -137,26 +252,37 @@ function sweep(pdf: PDFDocument, cut: boolean): Active {
     }
     return false;
   };
-  /** Checks an action and those that follow it. */
-  const chain = (holder: PDFDict, key: string, script: 'field' | 'other', d = 0) => {
-    const a = get(c, holder, key);
-    if (a instanceof PDFArray) {
-      for (let i = a.size() - 1; i >= 0; i--) {
-        const x = look(c, a.get(i));
-        if (judge(x, script)) {
-          if (cut) a.remove(i);
-        } else if (x instanceof PDFDict && d < 20) chain(x, 'Next', script, d + 1);
-      }
-      return;
+  /** where an action was looked at, so that nothing is counted twice and a circle ends */
+  const met = new WeakMap<PDFDict, Set<string>>();
+  const fresh = (holder: PDFDict, key: string) => {
+    const k = met.get(holder) ?? new Set();
+    if (k.has(key)) return false;
+    met.set(holder, k.add(key));
+    return true;
+  };
+  /** Checks an action and all that follow it. */
+  const chain = (first: PDFDict, name: string, script: 'field' | 'other') => {
+    const todo: [PDFDict, string][] = [[first, name]];
+    for (let t = todo.pop(); t; t = todo.pop()) {
+      const [holder, key] = t;
+      if (!fresh(holder, key)) continue;
+      const a = get(c, holder, key);
+      if (a instanceof PDFArray)
+        for (let i = a.size() - 1; i >= 0; i--) {
+          const x = look(c, a.get(i));
+          if (judge(x, script)) {
+            if (cut) a.remove(i);
+          } else if (x instanceof PDFDict) todo.push([x, 'Next']);
+        }
+      else if (!(a instanceof PDFDict)) continue;
+      else if (judge(a, script)) {
+        if (cut) holder.delete(N(key));
+      } else todo.push([a, 'Next']);
     }
-    if (!(a instanceof PDFDict)) return;
-    if (judge(a, script)) {
-      if (cut) holder.delete(N(key));
-    } else if (d < 20) chain(a, 'Next', script, d + 1);
   };
   const extras = (d: PDFDict, keep: RegExp) => {
     const aa = get(c, d, 'AA');
-    if (!(aa instanceof PDFDict)) return;
+    if (!(aa instanceof PDFDict) || !fresh(aa, '')) return;
     for (const k of aa.keys()) {
       const n = k.decodeText();
       if (keep.test(n)) chain(aa, n, 'field');
@@ -179,28 +305,29 @@ function sweep(pdf: PDFDocument, cut: boolean): Active {
     // functions that the calculations of the fields call
     const js = get(c, names, 'JavaScript');
     if (js instanceof PDFDict) {
-      const each = (t: PDFDict, d: number): string[] => {
-        const l = get(c, t, 'Names');
+      /** every branch of the tree of names, once */
+      const branches: PDFDict[] = [];
+      const seen = new Set<PDFDict>();
+      for (const todo = [js]; todo.length;) {
+        const t = todo.pop()!;
+        if (seen.has(t)) continue;
+        seen.add(t);
+        branches.push(t);
         const k = get(c, t, 'Kids');
-        return [
-          ...(l instanceof PDFArray
-            ? l
-                .asArray()
-                .slice(0, 2000)
-                .map((x) => look(c, x))
-                .filter((x): x is PDFDict => x instanceof PDFDict)
-                .map(code)
-            : []),
-          ...(k instanceof PDFArray && d < 20
-            ? k
-                .asArray()
-                .map((x) => look(c, x))
-                .filter((x): x is PDFDict => x instanceof PDFDict)
-                .flatMap((x) => each(x, d + 1))
-            : []),
-        ];
-      };
-      const all = each(js, 0).map(wordsOf);
+        if (k instanceof PDFArray)
+          for (const x of k.asArray()) {
+            const y = look(c, x);
+            if (y instanceof PDFDict) todo.push(y);
+          }
+      }
+      const all = branches
+        .flatMap((t) => {
+          const l = get(c, t, 'Names');
+          return l instanceof PDFArray ? l.asArray().map((x) => look(c, x)) : [];
+        })
+        .filter((x): x is PDFDict => x instanceof PDFDict)
+        .slice(0, 5000)
+        .map((x) => wordsOf(code(x)));
       // a function counts as known once every word in it does
       for (let more = true; more;) {
         more = false;
@@ -210,25 +337,20 @@ function sweep(pdf: PDFDocument, cut: boolean): Active {
             more = true;
           }
       }
-      const go = (t: PDFDict, d: number) => {
+      for (const t of branches) {
         const l = get(c, t, 'Names');
-        if (l instanceof PDFArray)
-          for (let i = l.size() - 2; i >= 0; i -= 2) {
-            if (judge(look(c, l.get(i + 1)), 'field')) {
-              if (cut) {
-                l.remove(i + 1);
-                l.remove(i);
-              }
+        if (!(l instanceof PDFArray)) continue;
+        for (let i = l.size() - 1; i >= 0; i--) {
+          const x = look(c, l.get(i));
+          if (!(x instanceof PDFDict)) continue;
+          if (judge(x, 'field')) {
+            if (cut) {
+              l.remove(i);
+              if (i % 2) l.remove(--i);
             }
-          }
-        const k = get(c, t, 'Kids');
-        if (k instanceof PDFArray && d < 20)
-          for (const x of k.asArray()) {
-            const y = look(c, x);
-            if (y instanceof PDFDict) go(y, d + 1);
-          }
-      };
-      go(js, 0);
+          } else chain(x, 'Next', 'field');
+        }
+      }
     }
     const files = get(c, names, 'EmbeddedFiles');
     if (files) {
@@ -243,16 +365,14 @@ function sweep(pdf: PDFDocument, cut: boolean): Active {
   }
   const perms = get(c, cat, 'Perms');
   if (perms instanceof PDFDict && cut) cat.delete(N('Perms'));
-  const outline = (o: unknown, d: number, seen: Set<unknown>) => {
-    let x = o;
-    for (let n = 0; x instanceof PDFDict && n < 20_000 && d < 40 && !seen.has(x); n++) {
-      seen.add(x);
-      chain(x, 'A', 'other');
-      outline(get(c, x, 'First'), d + 1, seen);
-      x = get(c, x, 'Next');
-    }
-  };
-  outline(get(c, get(c, cat, 'Outlines'), 'First'), 0, new Set());
+  const marks = new Set<PDFDict>();
+  for (const todo = [get(c, get(c, cat, 'Outlines'), 'First')]; todo.length;) {
+    const x = todo.pop();
+    if (!(x instanceof PDFDict) || marks.has(x)) continue;
+    marks.add(x);
+    chain(x, 'A', 'other');
+    todo.push(get(c, x, 'Next'), get(c, x, 'First'));
+  }
   for (const p of pdf.getPages()) {
     extras(p.node, /^$/);
     if (cut) for (const k of ['PieceInfo', 'Thumb', 'Metadata', 'B', 'PresSteps']) p.node.delete(N(k));
@@ -287,13 +407,41 @@ function sweep(pdf: PDFDocument, cut: boolean): Active {
         o.dict.delete(N('OPI'));
       }
   const list = (m: Map<string, number>) => [...m].map(([s, n]) => (n > 1 ? `${s} (${n} times)` : s));
-  return { removed: list(gone), kept: list(kept), dead };
+  return { removed: list(gone), kept: list(kept), dead, fine };
 }
+/**
+ * The last look at a finished file: a script or a command in a place where no form has one. It is emptied where it stands.
+ * Everything that is still in the file is asked, so nothing can hide behind a long way.
+ */
+export function strays(pdf: PDFDocument, fine: Set<PDFDict>): number {
+  const seen = new Set<PDFObject>();
+  let n = 0;
+  const todo: PDFObject[] = pdf.context.enumerateIndirectObjects().map(([, o]) => o);
+  for (let o = todo.pop(); o; o = todo.pop()) {
+    if (seen.has(o)) continue;
+    seen.add(o);
+    const d = o instanceof PDFStream ? o.dict : o;
+    if (d instanceof PDFArray) todo.push(...d.asArray().filter(holds));
+    if (!(d instanceof PDFDict)) continue;
+    const s = nm(get(pdf.context, d, 'S')) ?? '';
+    if ((s === 'JavaScript' || AWAY[s]) && !fine.has(d)) {
+      for (const k of d.keys()) d.delete(k);
+      n++;
+      continue;
+    }
+    todo.push(...d.values().filter(holds));
+  }
+  return n;
+}
+const holds = (o: PDFObject) => o instanceof PDFDict || o instanceof PDFArray || o instanceof PDFStream;
+
 function attached(c: PDFContext, tree: unknown): string[] {
   const out: string[] = [];
-  const go = (o: unknown, d: number) => {
-    const t = look(c, o as PDFObject | PDFRef);
-    if (!(t instanceof PDFDict) || d > 20 || out.length > 200) return;
+  const seen = new Set<PDFDict>();
+  for (const todo = [tree]; todo.length && out.length < 200;) {
+    const t = look(c, todo.pop() as PDFObject | PDFRef);
+    if (!(t instanceof PDFDict) || seen.has(t)) continue;
+    seen.add(t);
     const l = get(c, t, 'Names');
     if (l instanceof PDFArray)
       for (let i = 0; i + 1 < l.size(); i += 2) {
@@ -301,9 +449,8 @@ function attached(c: PDFContext, tree: unknown): string[] {
         out.push((f instanceof PDFDict && (str(get(c, f, 'UF')) || str(get(c, f, 'F')))) || str(look(c, l.get(i))) || 'without a name');
       }
     const k = get(c, t, 'Kids');
-    if (k instanceof PDFArray) for (const x of k.asArray()) go(x, d + 1);
-  };
-  go(tree, 0);
+    if (k instanceof PDFArray) todo.push(...k.asArray().slice(0, 1000));
+  }
   return out;
 }
 

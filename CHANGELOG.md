@@ -1,5 +1,25 @@
 # Changes
 
+## 1.2.0
+
+**The checker**
+
+- Scripts and buttons inside a form are judged more strictly. Several unusual ways to write them are now told as well, and each one is counted once.
+- Forms with very deep lists of fields no longer stop the reading
+
+**The web page of a form**
+
+- Choosing an answer in a list stores the value that the office expects, also when two answers look alike
+- An answer that is too long for its boxes is named, and never cut in silence
+- After saving, a page that is opened again comes up empty. Two forms on one website do not disturb each other.
+- Fields for passwords are left off the page, and the app says so
+
+**The app**
+
+- Scripts in unusual places are taken out of the copy as well
+- The demo works on one form at a time and writes “Demo copy” across every page. What it finds and repairs in a form is the same as in the full version, which adds the web page, the record and many forms at once.
+- The command line says which folders inside a folder it did not read
+
 ## 1.1.0
 
 **The checker**

@@ -165,20 +165,24 @@ export function allFields(pdf: PDFDocument): { dict: PDFDict; name: string; type
   const c = pdf.context;
   const out: { dict: PDFDict; name: string; type: string; value: unknown }[] = [];
   const seen = new Set<PDFDict>();
-  const go = (o: unknown, pre: string, ft: string, v: unknown, d: number) => {
+  /** still to do, the next one last, so that the order of the file stays */
+  const todo: [unknown, string, string, unknown][] = [];
+  const add = (l: unknown, pre: string, ft: string, v: unknown) => {
+    if (l instanceof PDFArray) for (let i = l.size() - 1; i >= 0; i--) todo.push([l.get(i), pre, ft, v]);
+  };
+  add(get(c, get(c, pdf.catalog, 'AcroForm'), 'Fields'), '', '', undefined);
+  for (let t = todo.pop(); t; t = todo.pop()) {
+    const [o, pre, ft, v] = t;
     const f = look(c, o as any);
-    if (!(f instanceof PDFDict) || seen.has(f) || d > 30 || out.length > 50_000) return;
+    if (!(f instanceof PDFDict) || seen.has(f)) continue;
     seen.add(f);
-    const t = str(get(c, f, 'T'));
-    const name = t ? (pre ? `${pre}.${t}` : t) : pre;
+    const own = str(get(c, f, 'T'));
+    const name = (own ? (pre ? `${pre}.${own}` : own) : pre).slice(0, 2000);
     const type = nm(get(c, f, 'FT')) ?? ft;
     const val = get(c, f, 'V') ?? v;
     out.push({ dict: f, name, type, value: val });
-    const k = get(c, f, 'Kids');
-    if (k instanceof PDFArray) for (let i = 0; i < k.size(); i++) go(k.get(i), name, type, val, d + 1);
-  };
-  const list = get(c, get(c, pdf.catalog, 'AcroForm'), 'Fields');
-  if (list instanceof PDFArray) for (let i = 0; i < list.size(); i++) go(list.get(i), '', '', undefined, 0);
+    add(get(c, f, 'Kids'), name, type, val);
+  }
   return out;
 }
 

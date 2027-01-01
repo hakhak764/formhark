@@ -1,5 +1,5 @@
 // Small helpers to build the page without a framework.
-type Kid = Node | string | number | false | null | undefined | Kid[];
+export type Kid = Node | string | number | false | null | undefined | Kid[];
 type Attrs = Record<string, unknown>;
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...kids: Kid[]): HTMLElementTagNameMap[K] {

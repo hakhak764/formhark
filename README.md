@@ -126,7 +126,7 @@ Every file is checked in a process of its own, with a time limit, so one broken 
 
 ## And who repairs the form?
 
-You can, by hand, with a good PDF editor. Or with **[Formhark](https://hakhak764.github.io/formhark/)**, the app by the same maker: it finds the blanks in a flat form, turns them into named fields and writes the tags, also on your own computer. It can write the same form as a web page for the phone: [see a sample](https://hakhak764.github.io/formhark/sample-web-form.html). The app is sold and is not part of this repository. Its [demo](https://hakhak764.github.io/formhark/demo.html) is free and does everything; saved copies carry a line that says so.
+You can, by hand, with a good PDF editor. Or with **[Formhark](https://hakhak764.github.io/formhark/)**, the app by the same maker: it finds the blanks in a flat form, turns them into named fields and writes the tags, also on your own computer. It can write the same form as a web page for the phone: [see a sample](https://hakhak764.github.io/formhark/sample-web-form.html). The app is sold and is not part of this repository. Its [demo](https://hakhak764.github.io/formhark/demo.html) is free: it opens, corrects, checks and saves your own forms one at a time, with “Demo copy” written across every page.
 
 ## Privacy
 

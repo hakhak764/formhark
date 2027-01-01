@@ -1,6 +1,6 @@
 {
   "name": "formhark-check",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Can a person who uses a screen reader fill in this PDF form? A free checker that runs on your own computer.",
   "keywords": ["accessibility", "a11y", "pdf", "pdf-forms", "pdf-ua", "wcag", "section-508", "ada", "screen-reader", "checker", "cli"],
   "homepage": "https://hakhak764.github.io/formhark/",
